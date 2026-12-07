@@ -550,7 +550,7 @@ class TemplateService:
             == template_id,
             TemplateVariant.wallet_type  # ty: ignore[invalid-argument-type]
             == wallet_type,
-            TemplateVariant.is_default.is_(True),  # ty: ignore[unresolved-attribute]
+            TemplateVariant.is_default.is_(True),  # ty: ignore[missing-attribute]
         )
         current = (await self._session.execute(query)).scalar_one_or_none()
         if current is not None:
@@ -968,7 +968,7 @@ class TemplateService:
             # `is_(None)` rather than `== None`: SQL equality against NULL is
             # never true, so a deployment that never named a view would validate
             # every rule against an EMPTY catalogue -- every field unknown.
-            DataField.view_type.is_(None)  # ty: ignore[unresolved-attribute]
+            DataField.view_type.is_(None)  # ty: ignore[missing-attribute]
             if view_type is None
             else DataField.view_type == view_type  # ty: ignore[invalid-argument-type]
         )
@@ -1028,7 +1028,7 @@ class TemplateService:
             )
         else:
             query = query.where(
-                TemplateVariant.is_default.is_(True)  # ty: ignore[unresolved-attribute]
+                TemplateVariant.is_default.is_(True)  # ty: ignore[missing-attribute]
             )
         variant = (await self._session.execute(query)).scalar_one_or_none()
         if variant is None:
