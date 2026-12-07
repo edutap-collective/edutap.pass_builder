@@ -2,6 +2,7 @@ from datetime import UTC, datetime, timedelta
 
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import ed25519
 from cryptography.hazmat.primitives.serialization import load_pem_private_key
 from cryptography.x509.oid import NameOID
 
@@ -69,3 +70,38 @@ def test_certificate_does_not_match_a_different_key():
     cert_pem = cert.public_bytes(serialization.Encoding.PEM)
 
     assert certificate_matches_key(cert_pem, key_b_pem) is False
+
+
+def _self_signed_ed25519_certificate(key: ed25519.Ed25519PrivateKey) -> bytes:
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Test Certificate")])
+    cert = (
+        x509.CertificateBuilder()
+        .subject_name(name)
+        .issuer_name(name)
+        .public_key(key.public_key())
+        .serial_number(x509.random_serial_number())
+        .not_valid_before(datetime.now(UTC))
+        .not_valid_after(datetime.now(UTC) + timedelta(days=1))
+        .sign(key, None)
+    )
+    return cert.public_bytes(serialization.Encoding.PEM)
+
+
+def test_certificate_with_a_different_key_type_does_not_match():
+    # Key types without public_numbers() must be compared, not crash.
+    cert_pem = _self_signed_ed25519_certificate(ed25519.Ed25519PrivateKey.generate())
+    rsa_key_pem = generate_private_key()
+
+    assert certificate_matches_key(cert_pem, rsa_key_pem) is False
+
+
+def test_ed25519_certificate_matches_its_own_key():
+    key = ed25519.Ed25519PrivateKey.generate()
+    cert_pem = _self_signed_ed25519_certificate(key)
+    key_pem = key.private_bytes(
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    )
+
+    assert certificate_matches_key(cert_pem, key_pem) is True
