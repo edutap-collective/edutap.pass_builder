@@ -50,7 +50,7 @@ async def resolve_token(session: AsyncSession, token: str) -> AuthContext:
                 # comparisons on plain values instead of SQL expressions.
                 ApiClient.token_hash  # ty: ignore[invalid-argument-type]
                 == hash_token(token),
-                ApiClient.active.is_(True),  # ty: ignore[unresolved-attribute]
+                ApiClient.active.is_(True),  # ty: ignore[missing-attribute]
             )
         )
     ).scalar_one_or_none()

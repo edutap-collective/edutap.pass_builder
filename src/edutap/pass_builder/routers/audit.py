@@ -89,7 +89,7 @@ async def list_audit(
             AuditLog.outcome == outcome  # ty: ignore[invalid-argument-type]
         )
     query = (
-        query.order_by(AuditLog.ts.desc())  # ty: ignore[unresolved-attribute]
+        query.order_by(AuditLog.ts.desc())  # ty: ignore[missing-attribute]
         .limit(limit)
         .offset(offset)
     )

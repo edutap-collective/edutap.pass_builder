@@ -62,7 +62,7 @@ def test_tenant_active_has_a_server_default():
     on the existing `lmu` row: NotNullViolation. The deploy would have stopped
     there. Alembic 0004 carried the default; the metadata did not.
     """
-    column = Tenant.__table__.c.active  # ty: ignore[unresolved-attribute]
+    column = Tenant.__table__.c.active  # ty: ignore[missing-attribute]
     assert column.server_default is not None, (
         "dbdef would render NOT NULL without DEFAULT"
     )
@@ -78,6 +78,6 @@ def test_template_view_type_is_nullable():
     one named view. Nullable, no default: existing templates keep reading what
     they read today, and only a template that names a view changes anything.
     """
-    column = Template.__table__.c.view_type  # ty: ignore[unresolved-attribute]
+    column = Template.__table__.c.view_type  # ty: ignore[missing-attribute]
     assert column.nullable is True
     assert column.server_default is None

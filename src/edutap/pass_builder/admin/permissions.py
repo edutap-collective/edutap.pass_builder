@@ -42,5 +42,5 @@ def declares(permission: str) -> Callable[..., Coroutine[Any, Any, None]]:
 
     # For introspection and the completeness test: which permission a route
     # declared is readable off the dependency object itself.
-    dependency.__declared_permission__ = permission  # ty: ignore[unresolved-attribute]
+    dependency.__declared_permission__ = permission  # ty: ignore[missing-attribute]
     return dependency

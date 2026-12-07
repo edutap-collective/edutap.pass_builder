@@ -65,11 +65,10 @@ def certificate_matches_key(cert_pem: bytes, key_pem: bytes) -> bool:
     """Return True if the certificate's public key matches the private key."""
     cert = x509.load_pem_x509_certificate(cert_pem)
     key = load_pem_private_key(key_pem, password=None)
-    # RSA is the only key type used for Apple pass certificates; other key
-    # types in the union (Ed25519, X25519, ...) have no public_numbers().
-    cert_numbers = cert.public_key().public_numbers()  # ty: ignore[unresolved-attribute]
-    key_numbers = key.public_key().public_numbers()  # ty: ignore[unresolved-attribute]
-    return bool(cert_numbers == key_numbers)
+    # Public keys compare by value for every key type. Comparing
+    # public_numbers() instead raised AttributeError for key types that have
+    # none (Ed25519, X25519, ...) rather than reporting a mismatch.
+    return bool(cert.public_key() == key.public_key())
 
 
 def parse_service_account(raw: bytes) -> GoogleServiceAccountInfo:

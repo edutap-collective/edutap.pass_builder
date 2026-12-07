@@ -980,7 +980,7 @@ class RenderService:
         wwdr_pem = self._wwdr_certificate_path.read_bytes()
 
         def sign(pkpass: object) -> None:
-            pkpass.sign_direct(key_pem, cert_pem, wwdr_pem)  # ty: ignore[unresolved-attribute]
+            pkpass.sign_direct(key_pem, cert_pem, wwdr_pem)  # ty: ignore[missing-attribute]
 
         return sign
 
@@ -1067,7 +1067,7 @@ class RenderService:
             )
         else:
             variant_query = variant_query.where(
-                TemplateVariant.is_default.is_(True)  # ty: ignore[unresolved-attribute]
+                TemplateVariant.is_default.is_(True)  # ty: ignore[missing-attribute]
             )
         variant = (await self._session.execute(variant_query)).scalar_one_or_none()
         if variant is None:

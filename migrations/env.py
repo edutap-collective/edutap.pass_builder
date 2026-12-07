@@ -1,5 +1,5 @@
 import asyncio
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager, suppress
 from logging.config import fileConfig
 
@@ -122,7 +122,7 @@ def _set_search_path(connection: Connection, value: str) -> None:
 
 
 @contextmanager
-def reflection_search_path(connection: Connection) -> Iterator[None]:
+def reflection_search_path(connection: Connection) -> Generator[None]:
     """Pin `search_path` to the default schema while Alembic reflects.
 
     This is a different problem from the one `include_name` solves, and both are

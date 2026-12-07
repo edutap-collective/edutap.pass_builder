@@ -36,7 +36,7 @@ async def purge_expired_audit(
             AuditLog.ts < cutoff  # ty: ignore[invalid-argument-type]
         )
     )
-    return result.rowcount or 0  # ty: ignore[unresolved-attribute]
+    return result.rowcount or 0  # ty: ignore[missing-attribute]
 
 
 async def views_in_use(session: AsyncSession) -> list[str | None]:
@@ -57,7 +57,7 @@ async def views_in_use(session: AsyncSession) -> list[str | None]:
         (
             await session.execute(
                 select(Template.view_type)  # ty: ignore[no-matching-overload]
-                .where(Template.view_type.is_not(None))  # ty: ignore[unresolved-attribute]
+                .where(Template.view_type.is_not(None))  # ty: ignore[missing-attribute]
                 .distinct()
             )
         )
@@ -96,7 +96,7 @@ async def refresh_catalogue(
     # duplicates on every run.
     await session.execute(
         delete(DataField).where(
-            DataField.view_type.is_(None)  # ty: ignore[unresolved-attribute]
+            DataField.view_type.is_(None)  # ty: ignore[missing-attribute]
             if view_type is None
             else DataField.view_type == view_type  # ty: ignore[invalid-argument-type]
         )

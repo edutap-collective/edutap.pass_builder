@@ -36,7 +36,7 @@ def create_schema_and_tables(connection: Connection) -> None:
     metadata.create_all(connection)
     # ty does not see SQLModel's generated `__table__`, the same gap that puts
     # `ty: ignore` on every column comparison in this package.
-    PassState.__table__.create(  # ty: ignore[unresolved-attribute]
+    PassState.__table__.create(  # ty: ignore[missing-attribute]
         connection, checkfirst=True
     )
 
@@ -48,7 +48,7 @@ def drop_schema_and_tables(connection: Connection) -> None:
     so `drop_all` leaves them behind, and a following `create_all` in the same
     database would fail with "type wallet_type already exists".
     """
-    PassState.__table__.drop(  # ty: ignore[unresolved-attribute]
+    PassState.__table__.drop(  # ty: ignore[missing-attribute]
         connection, checkfirst=True
     )
     metadata.drop_all(connection)
