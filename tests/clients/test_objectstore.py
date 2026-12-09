@@ -46,7 +46,7 @@ class _FakeS3:
         if self._create is not None:
             raise self._create
 
-    async def __aenter__(self) -> "_FakeS3":
+    async def __aenter__(self) -> _FakeS3:
         return self
 
     async def __aexit__(self, *exc: object) -> None:

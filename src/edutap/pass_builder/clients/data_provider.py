@@ -238,7 +238,7 @@ def _raise_for_status(response: httpx.Response) -> None:
     try:
         body = response.json()
         title = str(body.get("title") or body.get("detail") or "")
-    except (ValueError, AttributeError):
+    except ValueError, AttributeError:
         pass
     # RFC 9457: the title is short and stable, the detail carries this
     # occurrence. Putting the status into the title would make every 404 and

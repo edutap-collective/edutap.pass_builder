@@ -7,14 +7,12 @@ name = "edutap.pass_builder"
 version = "0.1.0"
 description = "Stateless service building Apple and Google wallet passes from versioned templates"
 readme = "README.md"
-# 3.13, nicht 3.12: `edutap.data_models` verlangt es, und dieses Repo fuhr die
-# Untergrenze ohnehin nur als Absicht -- es gibt keine Testmatrix, und das Image ist
-# python:3.14-slim. 3.12 bleibt bis 2028 unterstuetzt, wird hier aber von nichts
-# gebraucht.
-requires-python = ">=3.13"
+# 3.14: the primary keys are UUIDv7 (`uuid.uuid7`), which the standard library has
+# only from 3.14 on. The image already runs python:3.14-slim, so the floor follows
+# what is deployed rather than adding a backport dependency for an older interpreter
+# nothing here runs on.
+requires-python = ">=3.14"
 classifiers = [
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
 ]
 license = "EUPL-1.2"

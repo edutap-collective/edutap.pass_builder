@@ -135,7 +135,7 @@ class ViewAwareFakeProvider:
         self.by_view = by_view
         self.asked: list[str | None] = []
 
-    def for_view(self, view_type: str | None) -> "ViewAwareFakeProvider":
+    def for_view(self, view_type: str | None) -> ViewAwareFakeProvider:
         self.asked.append(view_type)
         self._current = view_type
         return self

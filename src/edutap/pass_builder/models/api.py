@@ -183,7 +183,7 @@ class CatalogueExport(BaseModel):
     edited on the way over is a shape that will be edited wrongly once.
     """
 
-    fields: list["FieldResponse"]
+    fields: list[FieldResponse]
 
 
 class MappingRulesRequest(BaseModel):
