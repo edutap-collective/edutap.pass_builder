@@ -2,7 +2,7 @@
 
 from datetime import UTC, datetime
 from enum import Enum
-from uuid import UUID, uuid4
+from uuid import UUID, uuid7
 
 from sqlalchemy import (
     ARRAY,
@@ -96,7 +96,7 @@ class Tenant(Base, table=True):
 
     __tablename__ = "tenant"
 
-    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    id: UUID = Field(default_factory=uuid7, primary_key=True)
     key: str = Field(unique=True, index=True)
     name: str
     active: bool = Field(
@@ -125,7 +125,7 @@ class ApiClient(Base, table=True):
 
     __tablename__ = "api_client"
 
-    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    id: UUID = Field(default_factory=uuid7, primary_key=True)
     tenant_id: UUID = Field(foreign_key="tenant.id", index=True)
     name: str
     token_hash: str = Field(unique=True, index=True)
@@ -140,7 +140,7 @@ class CredentialSet(Base, table=True):
 
     __tablename__ = "credential_set"
 
-    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    id: UUID = Field(default_factory=uuid7, primary_key=True)
     tenant_id: UUID = Field(foreign_key="tenant.id", index=True)
     provider: Provider = Field(
         sa_column=_enum_column(_enum_type(Provider, "provider"), nullable=False)
@@ -183,7 +183,7 @@ class SecretBlob(Base, table=True):
 
     __tablename__ = "secret_blob"
 
-    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    id: UUID = Field(default_factory=uuid7, primary_key=True)
     credential_set_id: UUID = Field(foreign_key="credential_set.id", index=True)
     kind: SecretKind = Field(
         sa_column=_enum_column(_enum_type(SecretKind, "secret_kind"), nullable=False)
@@ -201,7 +201,7 @@ class Template(Base, table=True):
     __tablename__ = "template"
     __table_args__ = (UniqueConstraint("tenant_id", "key"),)
 
-    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    id: UUID = Field(default_factory=uuid7, primary_key=True)
     tenant_id: UUID = Field(foreign_key="tenant.id", index=True)
     key: str
     name: str
@@ -238,7 +238,7 @@ class TemplateVariant(Base, table=True):
         ),
     )
 
-    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    id: UUID = Field(default_factory=uuid7, primary_key=True)
     template_id: UUID = Field(foreign_key="template.id", index=True)
     wallet_type: WalletType = Field(
         sa_column=_enum_column(_wallet_type, nullable=False)
@@ -282,7 +282,7 @@ class TemplateVersion(Base, table=True):
         ),
     )
 
-    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    id: UUID = Field(default_factory=uuid7, primary_key=True)
     variant_id: UUID = Field(foreign_key="template_variant.id", index=True)
     number: int
     status: VersionStatus = Field(
@@ -310,7 +310,7 @@ class TemplateAsset(Base, table=True):
     __tablename__ = "template_asset"
     __table_args__ = (UniqueConstraint("version_id", "filename"),)
 
-    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    id: UUID = Field(default_factory=uuid7, primary_key=True)
     version_id: UUID = Field(foreign_key="template_version.id", index=True)
     filename: str
     media_type: str
@@ -325,7 +325,7 @@ class MappingRule(Base, table=True):
 
     __tablename__ = "mapping_rule"
 
-    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    id: UUID = Field(default_factory=uuid7, primary_key=True)
     version_id: UUID = Field(foreign_key="template_version.id", index=True)
     origin: RuleOrigin = Field(
         sa_column=_enum_column(_enum_type(RuleOrigin, "rule_origin"), nullable=False)
@@ -363,7 +363,7 @@ class DataField(Base, table=True):
         Index("ix_data_field_view_type_key", "view_type", "key"),
     )
 
-    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    id: UUID = Field(default_factory=uuid7, primary_key=True)
     key: str = Field(index=True)
 
     #: Which of the provider's views this entry describes, or None.
@@ -400,7 +400,7 @@ class AuditLog(Base, table=True):
 
     __tablename__ = "audit_log"
 
-    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    id: UUID = Field(default_factory=uuid7, primary_key=True)
     tenant_id: UUID = Field(foreign_key="tenant.id", index=True)
     ts: datetime = Field(
         default_factory=_now, sa_column=_tz(nullable=False, index=True)
