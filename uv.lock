@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.14"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
@@ -672,16 +672,16 @@ wheels = [
 
 [[package]]
 name = "edutap-db-definitions"
-version = "0.3.3"
+version = "0.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "edutap-data-models" },
     { name = "sqlalchemy" },
     { name = "sqlmodel" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0f/85/332db4efe4e97ca41c550ba2140ed874ddea4aada04e72f33f1e39047580/edutap_db_definitions-0.3.3.tar.gz", hash = "sha256:f9e24cc2ebbc2333787a602229f24ddb6635c1a771e80254b1fbd4b9103e1b20", size = 146007, upload-time = "2026-09-03T23:20:57.669Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/01/2a/2b583170c8409e697c94e8a2f70615146585cc12d0ff0c0680b257e4d993/edutap_db_definitions-0.4.0.tar.gz", hash = "sha256:e6e5d2e149233daa52e9ae96fe07755a06e1e0bb32cb08d836f427854b5b46d0", size = 149309, upload-time = "2026-12-10T23:33:24.332Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/af/97/60dbd368a120b7739fe00dfd6f517cd208d9bc1da7234737aff709f40a49/edutap_db_definitions-0.3.3-py3-none-any.whl", hash = "sha256:fe262e8b32536083b4b9faf25b37b7767fb8824b367c391f8f5d351be09db94b", size = 50701, upload-time = "2026-09-03T23:20:56.143Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/79/c14271c29a1b24d3f06ee3399b9abd3cf2740d9d3a44178483cd2a3c0f94/edutap_db_definitions-0.4.0-py3-none-any.whl", hash = "sha256:2f9aea3365b56b1c850ad081dcd6811b4f68ead202c9ab7ce207f8335e625556", size = 51032, upload-time = "2026-12-10T23:33:23.022Z" },
 ]
 
 [package.optional-dependencies]
@@ -762,7 +762,7 @@ requires-dist = [
     { name = "cryptography", specifier = ">=43" },
     { name = "edutap-admin-auth", url = "https://github.com/edutap-collective/edutap.admin_auth/archive/refs/tags/v0.1.0.tar.gz" },
     { name = "edutap-data-models", specifier = ">=0.3,<0.4" },
-    { name = "edutap-db-definitions", extras = ["cli"], specifier = ">=0.3.3,<0.4" },
+    { name = "edutap-db-definitions", extras = ["cli"], specifier = ">=0.4,<0.5" },
     { name = "edutap-observability-settings", extras = ["fastapi"], specifier = ">=0.3,<0.4" },
     { name = "edutap-wallet-apple", specifier = ">=1.0.0a2" },
     { name = "edutap-wallet-google", specifier = ">=3.0.0b1" },
