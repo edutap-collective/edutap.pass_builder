@@ -9,7 +9,6 @@ build/
 *.egg-info/
 .env
 docs/_build/
-uv.lock
 
 .superpowers/
 
