@@ -1,9 +1,9 @@
 .PHONY: install lint reformat test-local test-integration \
 	frontend-install frontend-types lint-frontend test-frontend build-frontend
 
+# From uv.lock, exactly as the CI installs; `uv lock --upgrade` moves it.
 install:
-	uv venv
-	uv pip install -U -e ".[dev,docs]"
+	uv sync --locked --extra dev --extra docs
 
 lint:
 	uv run ruff check src tests

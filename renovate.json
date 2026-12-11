@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "uv.lock is committed and the CI installs it with --locked. Lock file",
+    "maintenance re-resolves it weekly as a pull request, so a breaking upstream",
+    "release is caught by CI on a branch instead of on main."
+  ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on monday"]
+  }
+}

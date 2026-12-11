@@ -38,22 +38,22 @@ jobs:
       # before the first one was collected, which is why every run since
       # 2026-08-07 was red without naming a cause.
       #
-      # THE CI RESOLVES FRESH ON EVERY RUN, and that is a deliberate trade-off
-      # rather than an oversight: `uv.lock` is in `.gitignore`, so `uv sync`
-      # has nothing to honour here. A comment above this line used to claim the
-      # opposite -- that the CI resolves what a developer resolved -- and it was
-      # never true in this repository.
+      # THE CI INSTALLS EXACTLY WHAT `uv.lock` SAYS. `--locked` fails the run
+      # if the lock no longer matches pyproject.toml, instead of re-resolving.
       #
-      # What it buys: a dependency that breaks us shows up in the CI on the day
-      # it is published, not months later. What it costs: green locally is not
-      # a promise of green here. On 2026-09-03 that cost was real -- `ty` 0.0.78
-      # added a deprecation diagnostic, the local `uv.lock` still pinned 0.0.77,
-      # and the run went red on a merge that had touched only TypeScript.
+      # Until 2026-12-11 the lock was in `.gitignore` and the CI resolved fresh
+      # on every run, on purpose: a dependency that broke us showed up on the
+      # day it was published. What that cost was paid on `main`, not in a PR.
+      # On 2026-09-03 `ty` 0.0.78 turned a TypeScript-only merge red; on
+      # 2026-12-10 fastapi 0.167.0 was released between the green PR run of #59
+      # and its merge, and every merge after it was red until #66.
       #
-      # So: read this job's log, not the local one, before calling a branch
-      # ready. `uvx ty@<version from the log> check` reproduces it.
+      # The early warning stays, but as a pull request: Renovate's lock file
+      # maintenance (renovate.json) re-resolves the lock weekly, and this job
+      # tests that proposal before anything reaches `main`. `make install`
+      # installs from the same lock, so green locally means green here.
       - name: Install the project with its dev and docs extras
-        run: uv sync --extra dev --extra docs
+        run: uv sync --locked --extra dev --extra docs
 
       - name: Ruff check
         run: uv run ruff check src tests
