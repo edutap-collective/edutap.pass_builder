@@ -22,7 +22,7 @@
 # renovate: datasource=docker depName=python versioning=docker
 ARG PYTHON_VERSION=3.14
 
-FROM node:24-slim AS frontend
+FROM node:26-slim AS frontend
 WORKDIR /frontend
 RUN corepack enable
 COPY frontend/package.json frontend/pnpm-lock.yaml ./
