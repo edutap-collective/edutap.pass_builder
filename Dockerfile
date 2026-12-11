@@ -45,13 +45,26 @@ RUN pnpm build
 
 FROM python:${PYTHON_VERSION}-slim AS build
 WORKDIR /app
-RUN pip install --no-cache-dir uv
-COPY pyproject.toml README.md ./
+# THE IMAGE INSTALLS WHAT uv.lock SAYS, the same versions the CI tested. It
+# resolved fresh before: `uv pip install .` picked whatever the index offered
+# on the day of the build, so an image could carry a release no CI run had
+# seen -- fastapi 0.167.0 reached `main` that way on 2026-12-10.
+#
+# uv only translates the lock; pip installs. uv goes to its own prefix so
+# that the runtime stage, which copies site-packages and /usr/local/bin,
+# does not ship it. `--quiet -o` instead of stdout: under kaniko stdout can
+# be non-blocking and `uv export` dies with EAGAIN.
+RUN pip install --no-cache-dir --target /opt/uv uv
+COPY pyproject.toml README.md uv.lock ./
+RUN /opt/uv/bin/uv export --frozen --no-dev --no-emit-project --quiet -o requirements.txt
+# Hashes from the lock: a file that differs from the one tested is refused.
+RUN pip install --no-cache-dir --require-hashes -r requirements.txt
 COPY src ./src
 # Before the install, so the built interface ends up inside the installed
 # package rather than beside it.
 COPY --from=frontend /src/edutap/pass_builder/ui/static ./src/edutap/pass_builder/ui/static
-RUN uv pip install --system --no-cache .
+# The project alone: every dependency is already installed from the lock.
+RUN pip install --no-cache-dir --no-deps .
 
 FROM python:${PYTHON_VERSION}-slim
 # An ARG declared before the first FROM is outside every build stage; naming
