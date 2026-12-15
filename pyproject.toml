@@ -54,7 +54,7 @@ dependencies = [
     # A few megabytes for a driver an ASGI process never imports. The alternative
     # is a second image built from this one's dependency set, which is the same
     # megabytes plus a pipeline.
-    "edutap.db_definitions[cli]>=0.3.3,<0.4",
+    "edutap.db_definitions[cli]>=0.4,<0.5",
     # Errors, traces and structured logging. `[fastapi]` because this service is
     # one, and the extra is what carries the instrumentation.
     #
